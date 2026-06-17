@@ -1,0 +1,27 @@
+name: Keep Streamlit Awake
+on:
+
+  workflow_dispatch:
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake up app
+        run: |
+          CSRF_TOKEN=$(curl -s -v -c /tmp/cookies.txt \
+            "https://gpwwaxig.streamlit.app/api/v2/app/disambiguate" \
+            -H "accept: application/json" \
+            -H "referer: https://gpwwaxig.streamlit.app" \
+            -H "x-streamlit-machine-id: bbeff458-b078-4f89-9691-cfa0400db973" \
+            2>&1 | grep -i "< x-csrf-token" | sed 's/.*x-csrf-token: //i' | tr -d '\r')
+          
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -X POST "https://gpwwaxig.streamlit.app/api/v2/app/resume" \
+            -H "origin: https://gpwwaxig.streamlit.app" \
+            -H "referer: https://gpwwaxig.streamlit.app" \
+            -H "x-streamlit-machine-id: bbeff458-b078-4f89-9691-cfa0400db973" \
+            -H "x-csrf-token: ${CSRF_TOKEN}" \
+            -b /tmp/cookies.txt)
+          
+          echo "Response: $CODE"
