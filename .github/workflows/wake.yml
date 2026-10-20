@@ -10,17 +10,17 @@ jobs:
       - name: Wake up app
         run: |
           CSRF_TOKEN=$(curl -s -v -c /tmp/cookies.txt \
-            "https://app-t-6z7mgfbyingbsgvelccgfo.streamlit.app/api/v2/app/disambiguate" \
+            "https://tiytoyoo.streamlit.app/api/v2/app/disambiguate" \
             -H "accept: application/json" \
-            -H "referer: https://app-t-6z7mgfbyingbsgvelccgfo.streamlit.app" \
-            -H "x-streamlit-machine-id: 5659c8f0-9e48-419e-b9a2-473a31f1bb79" \
+            -H "referer: https://tiytoyoo.streamlit.app" \
+            -H "x-streamlit-machine-id: 8042cb8f-bf34-46da-97aa-b850534d036a" \
             2>&1 | grep -i "< x-csrf-token" | sed 's/.*x-csrf-token: //i' | tr -d '\r')
           
           CODE=$(curl -s -o /dev/null -w "%{http_code}" \
-            -X POST "https://app-t-6z7mgfbyingbsgvelccgfo.streamlit.app/api/v2/app/resume" \
-            -H "origin: https://app-t-6z7mgfbyingbsgvelccgfo.streamlit.app" \
-            -H "referer: https://app-t-6z7mgfbyingbsgvelccgfo.streamlit.app" \
-            -H "x-streamlit-machine-id: 5659c8f0-9e48-419e-b9a2-473a31f1bb79" \
+            -X POST "https://tiytoyoo.streamlit.app/api/v2/app/resume" \
+            -H "origin: https://tiytoyoo.streamlit.app" \
+            -H "referer: https://tiytoyoo.streamlit.app" \
+            -H "x-streamlit-machine-id: 8042cb8f-bf34-46da-97aa-b850534d036a" \
             -H "x-csrf-token: ${CSRF_TOKEN}" \
             -b /tmp/cookies.txt)
           
